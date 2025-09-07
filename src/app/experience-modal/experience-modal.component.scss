@@ -1,0 +1,152 @@
+.experience-modal {
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    
+    .header-content {
+      h2 {
+        margin: 0 0 0.5rem 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 600;
+      }
+      
+      .company-info {
+        margin: 0;
+        color: #666;
+        font-weight: 500;
+      }
+    }
+    
+    .close-btn {
+      color: #666;
+      
+      &:hover {
+        color: #333;
+      }
+    }
+  }
+  
+  .modal-content {
+    padding: 1.5rem 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    
+    .experience-details {
+      .section {
+        margin-bottom: 2rem;
+        
+        h3 {
+          color: #333;
+          font-weight: 600;
+          margin-bottom: 1rem;
+          font-size: 1.2rem;
+        }
+        
+        .achievements-list {
+          display: grid;
+          gap: 1rem;
+          
+          .achievement-item {
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+            
+            &:hover {
+              transform: translateX(5px);
+            }
+            
+            mat-card-content {
+              display: flex;
+              align-items: flex-start;
+              gap: 1rem;
+              padding: 1rem !important;
+              
+              .achievement-icon {
+                mat-icon {
+                  color: #ffc107;
+                  font-size: 1.5rem;
+                }
+              }
+              
+              .achievement-text {
+                flex: 1;
+                
+                p {
+                  margin: 0;
+                  color: #555;
+                  line-height: 1.5;
+                }
+              }
+            }
+          }
+        }
+        
+        .tech-section {
+          .tech-chips {
+            mat-chip {
+              background: linear-gradient(135deg, #667eea, #764ba2);
+              color: white;
+              margin-right: 0.5rem;
+              margin-bottom: 0.5rem;
+            }
+          }
+        }
+        
+        .role-summary {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+          
+          .summary-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            
+            mat-icon {
+              color: #667eea;
+              font-size: 1.5rem;
+            }
+            
+            div {
+              h4 {
+                margin: 0 0 0.25rem 0;
+                font-size: 0.9rem;
+                color: #666;
+                font-weight: 500;
+              }
+              
+              p {
+                margin: 0;
+                color: #333;
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .modal-actions {
+    padding: 1rem 0;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    
+    button {
+      &.mat-raised-button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+      }
+    }
+  }
+}

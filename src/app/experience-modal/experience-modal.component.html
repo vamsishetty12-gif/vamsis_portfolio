@@ -1,0 +1,77 @@
+<div class="experience-modal">
+  <div class="modal-header">
+    <div class="header-content">
+      <h2 mat-dialog-title>{{ experience.title }}</h2>
+      <p class="company-info">{{ experience.company }} | {{ experience.period }}</p>
+    </div>
+    <button mat-icon-button (click)="onClose()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="modal-content">
+    <div class="experience-details">
+      <div class="section">
+        <h3>Key Achievements & Responsibilities</h3>
+        <div class="achievements-list">
+          <mat-card class="achievement-item" *ngFor="let achievement of experience.achievements">
+            <mat-card-content>
+              <div class="achievement-icon">
+                <mat-icon>star</mat-icon>
+              </div>
+              <div class="achievement-text">
+                <p>{{ achievement }}</p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Technologies & Tools</h3>
+        <div class="tech-section">
+          <div class="tech-chips">
+            <mat-chip-listbox>
+              <mat-chip *ngFor="let tech of experience.technologies">{{ tech }}</mat-chip>
+            </mat-chip-listbox>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Role Summary</h3>
+        <div class="role-summary">
+          <div class="summary-card">
+            <mat-icon>work</mat-icon>
+            <div>
+              <h4>Position</h4>
+              <p>{{ experience.title }}</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <mat-icon>business</mat-icon>
+            <div>
+              <h4>Company</h4>
+              <p>{{ experience.company }}</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <mat-icon>schedule</mat-icon>
+            <div>
+              <h4>Duration</h4>
+              <p>{{ experience.period }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="modal-actions">
+    <button mat-button (click)="onClose()">Close</button>
+    <button mat-raised-button color="primary">
+      <mat-icon>contact_mail</mat-icon>
+      Contact for Reference
+    </button>
+  </div>
+</div>

@@ -1,0 +1,359 @@
+<div class="portfolio-container">
+  <!-- Navigation -->
+  <nav class="navbar glass-effect">
+    <div class="nav-content">
+      <div class="logo">
+        <span class="text-gradient">{{ profileData.name.split(' ')[0] }}</span>
+      </div>
+      <div class="nav-links">
+        <button mat-button (click)="scrollToSection('hero')">Home</button>
+        <button mat-button (click)="scrollToSection('about')">About</button>
+        <button mat-button (click)="scrollToSection('skills')">Skills</button>
+        <button mat-button (click)="scrollToSection('experience')">Experience</button>
+        <button mat-button (click)="scrollToSection('projects')">Projects</button>
+        <button mat-button (click)="scrollToSection('contact')">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-content fade-in">
+      <div class="profile-image-container">
+        <img [src]="profileData.profileImage" alt="Profile" class="profile-image">
+        <div class="image-overlay"></div>
+      </div>
+      <h1 class="hero-title">{{ profileData.name }}</h1>
+      <h2 class="hero-subtitle text-gradient">{{ profileData.title }}</h2>
+      <p class="hero-description">Passionate about creating innovative solutions with modern technologies</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" (click)="downloadResume()">
+          <mat-icon>download</mat-icon>
+          Download Resume
+        </button>
+        <button mat-stroked-button (click)="scrollToSection('contact')">
+          <mat-icon>email</mat-icon>
+          Get In Touch
+        </button>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <mat-icon>phone</mat-icon>
+          <span>{{ profileData.phone }}</span>
+        </div>
+        <div class="contact-item">
+          <mat-icon>email</mat-icon>
+          <span>{{ profileData.email }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Professional Summary</h2>
+      <mat-card class="about-card glass-effect scale-in">
+        <mat-card-content>
+          <p class="summary-text">{{ profileData.summary }}</p>
+          <div class="stats-container">
+            <div class="stat-item">
+              <h3>3+</h3>
+              <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+              <h3>10+</h3>
+              <p>Technologies</p>
+            </div>
+            <div class="stat-item">
+              <h3>5+</h3>
+              <p>Projects Completed</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Technical Skills</h2>
+      
+      <div class="skills-grid">
+        <!-- Skills Chart -->
+        <mat-card class="chart-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Skill Distribution</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <canvas id="skillsChart"></canvas>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Programming Languages -->
+        <mat-card class="skill-category-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Programming Languages</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="skill-item" *ngFor="let skill of technicalSkills.programmingLanguages">
+              <div class="skill-header">
+                <span>{{ skill.name }}</span>
+                <span>{{ skill.level }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="skill.level"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Web Technologies -->
+        <mat-card class="skill-category-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Web Technologies</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="skill-item" *ngFor="let skill of technicalSkills.webTechnologies">
+              <div class="skill-header">
+                <span>{{ skill.name }}</span>
+                <span>{{ skill.level }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="skill.level"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Java Technologies -->
+        <mat-card class="skill-category-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Java Technologies</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="skill-item" *ngFor="let skill of technicalSkills.javaTechnologies">
+              <div class="skill-header">
+                <span>{{ skill.name }}</span>
+                <span>{{ skill.level }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="skill.level"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Databases -->
+        <mat-card class="skill-category-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Databases</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="skill-item" *ngFor="let skill of technicalSkills.databases">
+              <div class="skill-header">
+                <span>{{ skill.name }}</span>
+                <span>{{ skill.level }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="skill.level"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Tools -->
+        <mat-card class="skill-category-card glass-effect">
+          <mat-card-header>
+            <mat-card-title>Development Tools</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="skill-item" *ngFor="let skill of technicalSkills.tools">
+              <div class="skill-header">
+                <span>{{ skill.name }}</span>
+                <span>{{ skill.level }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="skill.level"></mat-progress-bar>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Professional Experience</h2>
+      
+      <div class="experience-content">
+        <div class="experience-chart">
+          <mat-card class="chart-card glass-effect">
+            <mat-card-header>
+              <mat-card-title>Technology Usage</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <canvas id="experienceChart"></canvas>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <div class="experience-timeline">
+          <div class="timeline-item" *ngFor="let exp of experience; let i = index" 
+               [class.fade-in]="true" 
+               [style.animation-delay]="i * 0.2 + 's'">
+            <div class="timeline-marker"></div>
+            <mat-card class="experience-card glass-effect" (click)="openExperienceModal(exp)">
+              <mat-card-header>
+                <mat-card-title>{{ exp.title }}</mat-card-title>
+                <mat-card-subtitle>{{ exp.company }} | {{ exp.period }}</mat-card-subtitle>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="achievements-preview">
+                  <p *ngFor="let achievement of exp.achievements.slice(0, 2)">• {{ achievement }}</p>
+                  <p *ngIf="exp.achievements.length > 2" class="more-text">
+                    +{{ exp.achievements.length - 2 }} more achievements...
+                  </p>
+                </div>
+                <div class="tech-chips">
+                  <mat-chip-listbox>
+                    <mat-chip *ngFor="let tech of exp.technologies">{{ tech }}</mat-chip>
+                  </mat-chip-listbox>
+                </div>
+              </mat-card-content>
+              <mat-card-actions>
+                <button mat-button color="primary">
+                  <mat-icon>visibility</mat-icon>
+                  View Details
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Project Highlights</h2>
+      
+      <div class="projects-grid">
+        <mat-card class="project-card glass-effect scale-in" 
+                  *ngFor="let project of projects" 
+                  (click)="openProjectModal(project)">
+          <div class="project-image">
+            <img [src]="project.image" [alt]="project.title" onerror="this.src='assets/images/project-placeholder.svg'">
+            <div class="project-overlay">
+              <mat-icon>visibility</mat-icon>
+              <span>View Details</span>
+            </div>
+          </div>
+          <mat-card-header>
+            <mat-card-title>{{ project.title }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="project-description">{{ project.description }}</p>
+            <div class="tech-chips">
+              <mat-chip-listbox>
+                <mat-chip *ngFor="let tech of project.technologies.slice(0, 4)">{{ tech }}</mat-chip>
+                <mat-chip *ngIf="project.technologies.length > 4">+{{ project.technologies.length - 4 }}</mat-chip>
+              </mat-chip-listbox>
+            </div>
+            <div class="achievements-summary">
+              <div class="achievement-stat" *ngFor="let achievement of project.achievements">
+                <mat-icon>trending_up</mat-icon>
+                <span>{{ achievement }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary">
+              <mat-icon>launch</mat-icon>
+              View Project
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Education</h2>
+      
+      <mat-card class="education-card glass-effect scale-in">
+        <mat-card-header>
+          <div class="education-icon">
+            <mat-icon>school</mat-icon>
+          </div>
+          <div>
+            <mat-card-title>{{ education.degree }}</mat-card-title>
+            <mat-card-subtitle>{{ education.institution }} | {{ education.year }}</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="education-details">
+            <div class="cgpa-display">
+              <span class="cgpa-label">CGPA</span>
+              <span class="cgpa-value text-gradient">{{ education.cgpa }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title slide-up">Get In Touch</h2>
+      
+      <mat-card class="contact-card glass-effect scale-in">
+        <mat-card-content>
+          <div class="contact-grid">
+            <div class="contact-info-section">
+              <h3>Let's Connect</h3>
+              <p>I'm always interested in new opportunities and collaborations. Feel free to reach out!</p>
+              
+              <div class="contact-methods">
+                <div class="contact-method">
+                  <mat-icon>phone</mat-icon>
+                  <div>
+                    <span class="label">Phone</span>
+                    <span class="value">{{ profileData.phone }}</span>
+                  </div>
+                </div>
+                <div class="contact-method">
+                  <mat-icon>email</mat-icon>
+                  <div>
+                    <span class="label">Email</span>
+                    <span class="value">{{ profileData.email }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-actions">
+              <button mat-raised-button color="primary" class="contact-btn">
+                <mat-icon>email</mat-icon>
+                Send Email
+              </button>
+              <button mat-stroked-button class="contact-btn">
+                <mat-icon>phone</mat-icon>
+                Call Now
+              </button>
+              <button mat-stroked-button (click)="downloadResume()" class="contact-btn">
+                <mat-icon>download</mat-icon>
+                Download Resume
+              </button>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 {{ profileData.name }}. All rights reserved.</p>
+      <p>Built with Angular & Material Design</p>
+    </div>
+  </footer>
+</div>
